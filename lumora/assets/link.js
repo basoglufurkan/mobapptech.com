@@ -2,7 +2,6 @@
 // directly (universal links); this page shows only when it doesn't.
 (function () {
   "use strict";
-  var APP_STORE_ID = window.LUMORA_APP_STORE_ID || "";
   var ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
   var CATEGORIES = ["study", "work", "coding", "reading", "creative"];
   var tr = (navigator.language || "").toLowerCase().indexOf("tr") === 0;
@@ -67,14 +66,5 @@
     document.getElementById("lead").textContent = t("It doesn't lead anywhere in Lumora.", "Lumora'da bir yere çıkmıyor.");
   }
 
-  var get = document.getElementById("get");
-  if (APP_STORE_ID) {
-    get.href = "https://apps.apple.com/app/id" + APP_STORE_ID;
-    get.textContent = t("Get Lumora on the App Store", "Lumora'yı App Store'dan indir");
-  } else {
-    get.removeAttribute("href");
-    get.className = "soon";
-    get.textContent = t("Lumora is coming soon to the App Store", "Lumora çok yakında App Store'da");
-  }
   document.getElementById("about").textContent = t("What is Lumora?", "Lumora nedir?");
 })();
