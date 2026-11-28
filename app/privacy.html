@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Privacy Policy</title>
+    <link rel="stylesheet" href="site.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to the page</a>
+    <header class="site-header">
+      <a class="site-name" href="index.html">Support</a>
+    </header>
+    <main id="main">
+      <p class="draft" role="note"><strong>Draft.</strong> Counsel writes this policy. Until then, it lists, under the
+        headings counsel needs, what the app already does with information. Each fact names the decision it comes from, in
+        brackets, and counsel's words go where the page marks them.</p>
+      <h1>Privacy Policy</h1>
+      <p class="lead">What the app collects, why, who sees it, how long it's kept, and the choices you have.</p>
+      <p class="counsel-note" role="note">[Counsel: the policy's introduction, its effective date and any definitions it
+        needs.]</p>
+
+      <nav aria-labelledby="contents-heading">
+        <h2 id="contents-heading">On this page</h2>
+        <ul>
+          <li><a href="#who-we-are">Who we are</a></li>
+          <li><a href="#in-short">In short</a></li>
+          <li><a href="#what-we-collect">What we collect</a></li>
+          <li><a href="#location">Location</a></li>
+          <li><a href="#discover-square">The Discover square</a></li>
+          <li><a href="#how-we-use-it">How we use it</a></li>
+          <li><a href="#who-sees-what">Who sees what</a></li>
+          <li><a href="#how-long">How long we keep it</a></li>
+          <li><a href="#deleting">Deleting your account</a></li>
+          <li><a href="#choices">Your choices and rights</a></li>
+          <li><a href="#adults-only">Adults only</a></li>
+          <li><a href="#security">Security</a></li>
+          <li><a href="#changes">Changes to this policy</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <section id="who-we-are" aria-labelledby="who-we-are-heading">
+        <h2 id="who-we-are-heading">Who we are</h2>
+        <p class="counsel-note" role="note">[Counsel: the company's legal name and address, and who to contact about
+          privacy. The company, the app's name and the support address are the Product Owner's (P6, O-5).]</p>
+        <ul>
+          <li>The app is available in the United States only. <span class="basis">[PQ-01]</span></li>
+          <li>It's for adults: everyone who uses it must be 18 or older. <span class="basis">[PQ-03]</span></li>
+        </ul>
+      </section>
+
+      <section id="in-short" aria-labelledby="in-short-heading">
+        <h2 id="in-short-heading">In short</h2>
+        <ul>
+          <li>Your date of birth is checked on your phone and never leaves it. <span class="basis">[TD-27]</span></li>
+          <li>Your exact location stays on your phone. The app sends a rough position, about a kilometer, with the requests
+            that need your area. <span class="basis">[D-002 item 5; D-146 item 2]</span></li>
+          <li>If you take part in People Discovery, the server keeps one rough square of about 2 km, where you last opened
+            Discover, for 7 days at most. Nobody sees it. <span class="basis">[D-150; D-151]</span></li>
+          <li>Your gender and Show me are private: they decide only what each person is shown.
+            <span class="basis">[D-005; D-006]</span></li>
+          <li>No usage analytics today: the app collects none. Where it's ever turned on, it's off unless you choose it,
+            under a random ID never linked to your account. <span class="basis">[D-158 items 1 and 3; D-173; D-174]</span></li>
+          <li>The app has no advertising components or advertising identifier. Nothing is linked with other companies'
+            data for advertising or given to data brokers, and nothing is sold. <span class="basis">[TD-13;
+            PrivacyInfo.xcprivacy; found-without-a-box record, section 2]</span></li>
+        </ul>
+      </section>
+
+      <section id="what-we-collect" aria-labelledby="what-we-collect-heading">
+        <h2 id="what-we-collect-heading">What we collect</h2>
+
+        <h3 id="sign-in">When you sign in</h3>
+        <ul>
+          <li>You sign in with Apple or Google. There's no password for this app. <span class="basis">[WP-4;
+            authentication design §4.1]</span></li>
+          <li>From Apple: the email address Apple gives the app, which can be Apple's private relay address. The app never
+            asks Apple for your name. <span class="basis">[authentication design §4.3]</span></li>
+          <li>From Google: Google's basic sign-in shares your email address, your name and a link to your Google profile
+            picture. The app uses only the sign-in itself: nothing of ours reads, copies, stores, logs or shows your Google
+            name or picture, and the server clears them from your account's main record in the sign-in service when you
+            sign up. What remains is Google's own record inside the sign-in service, Firebase Authentication, deleted with
+            your account at its last deletion step. <span class="basis">[authentication design §4.1 and §4.3; PQ-07; D-156
+            item 4]</span></li>
+          <li>Some of what our App Store privacy label lists exists only because of Google's sign-in component: a name, a
+            phone number and a device identifier. The app itself never asks for a phone number and keeps no device
+            identifier, and Sign in with Apple avoids them. <span class="basis">[D-156 item 1]</span></li>
+          <li>Your email address is used to make sure one email address doesn't open a second account, through a keyed
+            hash of it, and for support. It's never shown to other people. <span class="basis">[TD-29; security design
+            §5.4; PQ-07]</span></li>
+          <li>An identifier for your sign-in, and your account's own ID. <span class="basis">[data architecture
+            §3.4]</span></li>
+        </ul>
+        <p class="counsel-note" role="note">[Counsel: how this section words what Google's sign-in shares, and what the
+          sign-in service, Firebase Authentication, keeps of it, once the Technical Lead has checked what it keeps (D-156
+          item 4); the label's rows that exist only because of Sign in with Google (D-156 flags).]</p>
+
+        <h3 id="age">Your age</h3>
+        <ul>
+          <li>When you sign up, you enter your date of birth. It's checked on your phone and never sent or stored with your
+            account. <span class="basis">[TD-27]</span></li>
+          <li>Only the outcome, how it was checked and the date reach the server. <span class="basis">[TD-27; data
+            architecture §3.4]</span></li>
+          <li>If you're under 18, no account is made, and a marker on the phone keeps sign-in closed there.
+            <span class="basis">[TD-27; authentication design §4.6]</span></li>
+          <li>If an account is later found to be under 18, it's restricted, and a record keyed by a keyed hash of its
+            sign-in, never the sign-in itself and never a birth date, stops that sign-in from opening a new account.
+            <span class="basis">[authentication design §4.6; data architecture §3.3]</span></li>
+        </ul>
+
+        <h3 id="profile">Your profile and settings</h3>
+        <ul>
+          <li>Your username (3 to 20 letters, numbers, periods and underscores), an optional bio of up to 160 characters, 3
+            to 10 interests from the app's list, and up to six profile photos. <span class="basis">[PQ-07; PQ-08;
+            TD-52]</span></li>
+          <li>Your choices about connecting: open to new connections or just here to explore, who can send you requests,
+            whether you take part in People Discovery, and whether read receipts are on. <span class="basis">[PQ-09;
+            D-021; D-145; D-029]</span></li>
+          <li>Which version of the Terms, the Community Guidelines and this policy you accepted, and when.
+            <span class="basis">[security design §5.4; data architecture §3.4]</span></li>
+        </ul>
+
+        <h3 id="gender">Your gender and Show me</h3>
+        <ul>
+          <li>At sign-up you choose your gender (woman, man, nonbinary or prefer not to say) and Show me (women, men or
+            everyone), with nothing preselected. <span class="basis">[D-005 item 1; D-006 item 1]</span></li>
+          <li>They're private settings, used only to decide what each person is shown: your Show me decides only what you
+            see, and your gender decides whether you appear to people who chose to see only women or only men.
+            <span class="basis">[D-005 item 2; D-006 item 2]</span></li>
+          <li>People who chose to see only women or only men see you only if you're in that group, so they can tell which
+            group you chose. <span class="basis">[D-005 item 3]</span></li>
+          <li>They're never shown on your profile or anywhere else, never used for ranking or recommendations, never put in
+            analytics and never shown to moderators. What you share carries only the group, never your choice itself.
+            They're deleted with your account. <span class="basis">[D-005 items 2, 3 and 5; D-006 item 7; TD-54]</span></li>
+          <li>"Only show my card to people I'd see" is off unless you turn it on. When it's on, someone who uses more than
+            one account could work out whom you chose to see. <span class="basis">[D-041]</span></li>
+        </ul>
+        <p class="counsel-note" role="note">[Counsel: gender and Show me together can reveal sexual orientation, which some
+          states treat as sensitive data that needs consent (D-005, D-006 and D-041 flags).]</p>
+
+        <h3 id="sharing">What you share and send</h3>
+        <ul>
+          <li>Boxes: every box has a photo, with words on the photo and a caption. A Mystery Box has a teaser and a hidden
+            part that others reveal with a tap. <span class="basis">[D-105; D-099 item 3; PQ-13]</span></li>
+          <li>Before a photo leaves your phone, the app removes its location and other metadata, and the server removes them
+            again. <span class="basis">[security design §5.3.2; data architecture §3.6]</span></li>
+          <li>Drafts stay on your phone. <span class="basis">[data architecture §3.6]</span></li>
+          <li>Private replies to boxes, connection requests, and chat messages: text only, up to 1,000 characters each.
+            <span class="basis">[D-021; D-028 item 1]</span></li>
+          <li>Reports you make, with any details you add, and appeals, with any note you add (up to 500 characters).
+            <span class="basis">[D-059; D-066 item 2]</span></li>
+        </ul>
+
+        <h3 id="activity">Activity the app needs</h3>
+        <ul>
+          <li>Which replies and messages you've seen, and whether you've seen Safety Tips and the photo rules, so they show
+            once. <span class="basis">[D-021 item 8; D-032; D-082; data architecture §3.4]</span></li>
+          <li>Your read position in each chat, shown to the other person only while you both have read receipts on.
+            <span class="basis">[D-029]</span></li>
+          <li>Your Connects in People Discovery: whom you connected with and the day, kept for up to 30 days to find the
+            mutual ones. Your passes stay on your phone. <span class="basis">[D-044 items 1 and 2; D-045 item 2]</span></li>
+          <li>Blocks, connections, and the requests between two people. <span class="basis">[data architecture §3.3;
+            TD-49]</span></li>
+          <li>Which boxes you opened through Quick open stays on your phone: the boxes and the day, for 90 days.
+            <span class="basis">[D-013; TD-55]</span></li>
+        </ul>
+
+        <h3 id="safety-records">Safety records</h3>
+        <ul>
+          <li>When something is reported, the server keeps a copy as evidence at that moment: for a message, that message
+            and up to 20 before and after it. <span class="basis">[D-031 item 2; data architecture §3.11]</span></li>
+          <li>Decisions about your account: what was decided, the guideline, strikes, limits and appeals.
+            <span class="basis">[D-065; D-066]</span></li>
+          <li>Flags such as more than 30 messages in a minute, shown to moderators with your account for 90 days. They
+            never act by themselves. <span class="basis">[D-064 item 4]</span></li>
+          <li>Safety notices: if an account that wrote to you is closed for fraud, a notice about it.
+            <span class="basis">[D-131]</span></li>
+          <li>A fingerprint of every stored photo, made by the app's own code, used to find copies of a photo removed as an
+            intimate image. <span class="basis">[D-129 item 4]</span></li>
+          <li>Material that a child-safety reviewer holds, or reports to NCMEC, is kept at least as long as the law
+            requires. <span class="basis">[G7; D-127; data architecture §3.11]</span></li>
+        </ul>
+
+        <h3 id="analytics">Usage analytics</h3>
+        <ul>
+          <li>Today the app collects no usage analytics in any version people can use: there's no analytics choice at
+            sign-up and no usage-data switch in Settings, and the app's analytics component is turned off, so nothing can
+            be sent. <span class="basis">[D-158 items 1 to 3; D-174 item 2]</span></li>
+          <li>Where usage analytics is turned on, it's off unless you choose it. You're asked once, as the last step of
+            sign-up, with two answers of equal weight, and you can turn it off at any time in Settings, which stops it
+            and resets the analytics ID on your phone. If what we measure ever widens, a yes you gave before counts as
+            off until you turn it on again, and we never ask again. <span class="basis">[D-174 items 3 to 5]</span></li>
+          <li>What it measures: how the app's features are used. Discover (taking part, whether there were people to
+            show, matches), the Map and Quick open, sharing and opening boxes, replying, connecting, whether chats start
+            and become two-way, and errors that stopped you; with basic app and device information, and the country and
+            state Google estimates from your connection. It also notes five of your own settings: how you sign in,
+            whether you're open to new connections or exploring, whether you take part in Discover, whether you have a
+            profile photo, and whether the app may use your location (never the location itself).
+            <span class="basis">[D-169; D-171; D-174 item 3]</span></li>
+          <li>What it never measures: what you write or share, your photos, who you see, connect with or pass, whom you
+            talk to, your gender or who you want to see, your age or date of birth, your interests, or your location
+            beyond country and state. Nothing is measured before you choose it, or about anything you did before.
+            <span class="basis">[D-170; D-171 item 2; D-174 item 3; C1]</span></li>
+          <li>How: through Google Analytics for Firebase, under a random ID that is never linked to your account,
+            username or email. We set no user ID, keep no copy of the analytics ID, and never combine analytics with our
+            own records to learn who someone is, so we can't look up what you did, and we answer any request for an
+            account's analytics truthfully: we hold no link. <span class="basis">[D-173 items 1 and 2]</span></li>
+          <li>Google keeps it for 2 months. It's never used for advertising, never shared for advertising and never sold.
+            When you turn it off, sign out or delete your account, the app clears its analytics data and ID on your
+            phone; what Google already holds can't be linked to you and expires within 2 months.
+            <span class="basis">[D-173 items 3 to 5]</span></li>
+        </ul>
+        <p class="counsel-note" role="note">[Counsel: L-4 and C4 before analytics is used outside the development project
+          (D-174 item 2): the opt-in model, these words and their versions, Google's role (processor or otherwise), the
+          2 months, the country and state estimate, that the five settings above are not sensitive data, and "no sale or
+          sharing for advertising" under each state law.]</p>
+
+        <h3 id="totals">Counts with no one in them</h3>
+        <ul>
+          <li>To see how the app works for everyone, not only people who chose usage analytics, the server counts some
+            moments as daily totals, by counters that hold no ID, username or anything about you: each sign-up step
+            completed, the answers to the social preference, "Meet people" and the analytics choice, Connects made,
+            matches, and accounts deleted. Reports by reason and blocks are counted by week, and any count under 5 shows
+            as "fewer than 5". <span class="basis">[D-172 items 1 and 2]</span></li>
+          <li>No total is ever split by gender, Show me, age, interest, place or area, or kept per account or for less
+            than a day. Totals are kept 26 months and are never combined with usage analytics. Only the few staff given
+            access to these numbers can see them. <span class="basis">[D-172 items 3 to 5; D-173 item 2]</span></li>
+        </ul>
+        <p class="counsel-note" role="note">[Counsel: these totals extend C1's under L-4, Connects and the 26 months
+          included (D-172's flags). Built as described (TD-75) and not yet running in any environment the public uses.]</p>
+
+        <h3 id="crash-reports">Crash reports</h3>
+        <ul>
+          <li>When the app crashes, a crash report goes to Crashlytics, Google's crash-reporting service: what the app was
+            doing, and details about the device and its software. It isn't linked to your account, and it never holds
+            your messages, the words of your boxes or your location. <span class="basis">[M1 plan §4.5; technical
+            architecture §1.8; PrivacyInfo.xcprivacy]</span></li>
+        </ul>
+        <p class="counsel-note" role="note">[Counsel: crash reports are treated as essential diagnostics and are on for
+          everyone; how that is disclosed (L-6).]</p>
+
+        <h3 id="providers">What our service providers handle</h3>
+        <ul>
+          <li>Google's Firebase and Google Cloud run the app's servers: sign-in, the database, photo storage, the server's
+            functions, and the removal request form with its status page. <span class="basis">[technical architecture §1.1
+            and §1.11; TD-07]</span></li>
+          <li>These pages are served by GitHub Pages, with its content delivery network, from our company's website. Like
+            any web host, it may record visitors' network addresses in its own logs; we receive none of them.
+            <span class="basis">[the Product Owner, 2026-11-28; support-site/README.md]</span></li>
+          <li>App Check, with Apple's App Attest, confirms that requests come from the genuine app.
+            <span class="basis">[security design §5.2]</span></li>
+          <li>Remote Config sends the app its settings, using the device's country, language, time zone and system
+            version. <span class="basis">[Firebase's App Store data disclosure]</span></li>
+          <li>Photos are checked by an automatic classifier (Google Cloud Vision SafeSearch in the design) and, once its
+            provider is chosen, a service that matches known child sexual abuse images. <span class="basis">[TD-10; PQ-36;
+            security design §5.5]</span></li>
+        </ul>
+        <p class="counsel-note" role="note">[Counsel: the list of providers, GitHub's role as the pages' host included, and the
+          statement App Store guideline 5.1.1(i) asks for: that each provider with access to user data gives it the same or equal protection.]</p>
+
+        <h3 id="removal-requests">Removal requests</h3>
+        <ul>
+          <li>The <a href="https://www.mobapptech.com/#contact">Request a Removal</a> form takes only what a request needs: what it's about,
+            who is asking, where the content is, a statement, an email for this request, and your full name typed as a
+            signature. Never the image, and never an ID. <span class="basis">[D-128 items 3 and 4]</span></li>
+          <li>The email and the signature are kept apart, shown to staff only when they choose to see them, and deleted 90
+            days after the request closes. <span class="basis">[D-128 items 6 and 7; data architecture §3.11]</span></li>
+          <li>The status link's code is stored only as a digest, and the form's rate limits use keyed hashes of your network
+            address and email. <span class="basis">[data architecture §3.3; D-128 item 4]</span></li>
+          <li>These pages and the form use no analytics, no cookies and no third-party scripts. <span class="basis">[D-133
+            item 4]</span></li>
+        </ul>
+
+        <h3 id="support">Support</h3>
+        <p class="counsel-note" role="note">[Counsel: what is kept when you write to support, and for how long. The support
+          address is the Product Owner's (O-5).]</p>
+      </section>
+
+      <section id="location" aria-labelledby="location-heading">
+        <h2 id="location-heading">Location</h2>
+        <ul>
+          <li>Location is asked for only when Discover's deck, the Map or Share a Box first needs your area, after one
+            explanation, and only While Using the App: never Always, and never in the background. <span class="basis">[D-002
+            item 1; D-146 item 2]</span></li>
+          <li>Approximate location works. <span class="basis">[D-002 item 2]</span></li>
+          <li>Your exact location stays on your phone. With each request that needs your area, the app sends a rough
+            position, rounded to about a kilometer. <span class="basis">[D-002 item 5; TD-53]</span></li>
+          <li>For the Map, Quick open and sharing, the server uses that position for the request and then discards it: it
+            isn't stored, logged or sent anywhere else. <span class="basis">[D-002 item 5; D-112 item 2; security design
+            §5.3.7]</span></li>
+          <li>Before sharing a box or opening Discover, your phone moves the position by a fixed, secret offset of up to
+            about 400 m, made for your account and kept only on that phone, out of backups and deleted at sign-out.
+            <span class="basis">[D-112 item 3; D-150 item 1]</span></li>
+          <li>A box you share appears near you, never at your exact location: the server puts it at a random spot in the
+            rough square of that position, usually within a kilometer of where you shared it and at most about 2 km away.
+            The spot is kept with the box until the box is deleted. <span class="basis">[D-112 items 3 and 5; security
+            design §5.4]</span></li>
+          <li>Others see a new box at a random moment 30 to 90 minutes after you share it, with a coarse time such as
+            "Today". <span class="basis">[D-004 items 2 and 3; D-113]</span></li>
+          <li>If you often share from home, people could guess your neighborhood. <span class="basis">[D-112 item
+            6]</span></li>
+          <li>The Map shows closed boxes: never a photo, a face or a name. Stories don't show a place's name.
+            <span class="basis">[D-142; D-143]</span></li>
+          <li>If you take part in People Discovery, Discover's deck sets your Discover square (next section).
+            <span class="basis">[D-150 item 1]</span></li>
+          <li>Locations your phone marks as simulated are refused. <span class="basis">[D-002 item 6]</span></li>
+          <li>Without location, everything that doesn't depend on place still works. <span class="basis">[D-002 items 3
+            and 4]</span></li>
+        </ul>
+        <p class="counsel-note" role="note">[Counsel: whether a box's spot or the Discover square is precise geolocation
+          under state laws, and the notices that would follow (D-112 and D-150 flags).]</p>
+      </section>
+
+      <section id="discover-square" aria-labelledby="discover-square-heading">
+        <h2 id="discover-square-heading">The Discover square</h2>
+        <p>If you take part in People Discovery, the server keeps your Discover square. <span class="basis">[D-150; D-151;
+          D-153 item 7]</span></p>
+        <dl class="facts">
+          <dt>What it is</dt>
+          <dd>The ~2 km cell where you last opened Discover: one cell of a grid, about 2.2 by 1.7 km, that holds the rough,
+            shifted position your phone sent when you last opened Discover. Never your exact location, a finer position, a
+            place name or a history. <span class="basis">[D-150 item 1; D-151 item 7]</span></dd>
+          <dt>Why it's kept</dt>
+          <dd>So people around you can find your card, even if you never share a box. Its only use is deciding whether
+            you're inside another participant's circle, with a radius of 2 km or more, and it only ever answers inside or
+            outside. <span class="basis">[D-150 items 2 and 3; D-151 item 6; D-152 item 1]</span></dd>
+          <dt>How long</dt>
+          <dd>7 days after you last opened Discover, at most. Then nobody finds you by it, and it's deleted within a day.
+            <span class="basis">[D-151 item 4]</span></dd>
+          <dt>When it's erased</dt>
+          <dd>When you stop taking part, sign out or turn location off, and at once with your account. From the moment you
+            stop, nobody finds you by it, and it's deleted within a day. The same happens if your account is restricted,
+            suspended, closed or paused, or has no profile photo left. If your phone is offline when you sign out, the
+            square lapses after the 7 days instead. <span class="basis">[D-151 item 5]</span></dd>
+          <dt>Who sees it</dt>
+          <dd>Nobody, you included. It's never shown, returned in an answer, logged, or put in analytics, crash reports or
+            the moderation console, and it's never turned into a distance. <span class="basis">[D-150 item 3]</span></dd>
+          <dt>Sold or shared</dt>
+          <dd>It's never sold or shared. <span class="basis">[D-150 item 3; D-153 item 7]</span></dd>
+        </dl>
+        <ul>
+          <li>Others find a new square at a random moment 30 to 90 minutes after it's set, and it moves to another cell at
+            most once every 30 minutes, so it's never a live location. <span class="basis">[D-151 items 2 and 3]</span></li>
+          <li>Explorers, people with People Discovery off, and anyone who can't take part have no square.
+            <span class="basis">[D-150 item 3]</span></li>
+          <li>It's kept out of scheduled backups. A copy can outlast its deletion only in point-in-time recovery, for 7 days
+            at most. <span class="basis">[D-151 item 7; data architecture §3.11]</span></li>
+          <li>A request for a copy of your data includes your square. <span class="basis">[D-153 item 7]</span></li>
+          <li>What remains possible: someone with several accounts and a faked location could, over hours, learn which ~2 km
+            square you last opened Discover in, an hour or more late. Never a street, never where you are now, and never
+            after you stop. <span class="basis">[D-151; D-153 item 4; security design §5.3.7]</span></li>
+        </ul>
+        <p class="counsel-note" role="note">[Counsel: whether the square is precise geolocation or consumer health data;
+          consent through Take Part; California's notice at collection, with the 7 days; law-enforcement requests, which
+          can find a square for up to 7 days (D-150 to D-153, section 2 of the record).]</p>
+      </section>
+
+      <section id="how-we-use-it" aria-labelledby="how-we-use-it-heading">
+        <h2 id="how-we-use-it-heading">How we use it</h2>
+        <ul>
+          <li>To run the app: your account and profile, the boxes and people around you, replies, requests, People
+            Discovery, connections and chats. <span class="basis">[D-001; D-003; D-040; D-152]</span></li>
+          <li>To order your deck: more interests in common first, then a fixed tie-break. Never distance, activity,
+            popularity or payment. <span class="basis">[D-152 item 5; D-042 item 4]</span></li>
+          <li>To keep people safe:
+            <ul>
+              <li>automatic checks decide every share at once: the text checks, the photo classifier, known-image matching
+                once its provider is chosen, the rules on contact details, and limits. A refusal names its guideline, keeps
+                your words and adds no strike; <span class="basis">[D-114 items 1 to 3]</span></li>
+              <li>people decide reports, removals and every penalty, and an appeal goes to someone else;
+                <span class="basis">[D-064 item 3; D-066; D-115]</span></li>
+              <li>removal requests, the 48 hours for intimate images, and their copies; <span class="basis">[D-128;
+                D-129]</span></li>
+              <li>apparent child sexual exploitation is reported to NCMEC's CyberTipline; <span class="basis">[G7;
+                D-126]</span></li>
+              <li>people who received messages from an account closed for fraud are told in the app.
+                <span class="basis">[D-131]</span></li>
+            </ul>
+          </li>
+          <li>To find and fix problems: crash reports. <span class="basis">[M1 plan §4.5; D-158 item 1]</span></li>
+          <li>No advertising components or advertising identifier in the app. Nothing is linked with other companies' data
+            for advertising or given to data brokers, and nothing is sold. <span class="basis">[TD-13; PrivacyInfo.xcprivacy;
+            found-without-a-box record, section 2]</span></li>
+          <li>Your gender is never guessed from photos, names or behavior. <span class="basis">[D-005 item 2;
+            D-007]</span></li>
+        </ul>
+        <p class="counsel-note" role="note">[Counsel: the purposes and legal terms each state law asks this policy to name,
+          and any notice about automated decisions (D-114 item 2).]</p>
+      </section>
+
+      <section id="who-sees-what" aria-labelledby="who-sees-what-heading">
+        <h2 id="who-sees-what-heading">Who sees what</h2>
+
+        <h3 id="other-people">Other people</h3>
+        <ul>
+          <li>Anyone who can open your profile sees your username and your live boxes in their area.
+            <span class="basis">[D-003 item 2; PQ-53]</span></li>
+          <li>People taking part in People Discovery whose deck you'd be in, and your connections, also see your photos,
+            bio and interests. <span class="basis">[D-043 item 3; D-025 item 4]</span></li>
+          <li>People you reply to, send a request to or chat with see what you send them. "Read" shows only while you both
+            have read receipts on. <span class="basis">[D-028; D-029]</span></li>
+          <li>Never shown to anyone: your email, the name your sign-in provider gives, your date of birth, your gender, your
+            Show me, "Only show my card to people I'd see", your Discover square, any position or distance, and whom you
+            connected with or passed. <span class="basis">[PQ-07; TD-27; D-005 item 3; D-006 item 7; D-041 item 4; D-043
+            item 4; D-044; D-150 item 3]</span></li>
+          <li>Nobody is told who reported them, and a Mystery Box's author never learns who revealed it.
+            <span class="basis">[TD-49; D-031 item 2; data architecture §3.6]</span></li>
+          <li>If an account that wrote to you is closed for fraud, you're told its username and the time of the last
+            message between you. If your account is closed for fraud, the people who received your messages are told the
+            same. <span class="basis">[D-131 items 2, 5 and 7; D-165 items 1 and 2]</span></li>
+        </ul>
+
+        <h3 id="staff">Our staff</h3>
+        <ul>
+          <li>Moderators see what a report, a removal request or a case shows, and the public boxes, profile photos, bios
+            and usernames shared in the last 7 days. They see messages only through a report, and every view is recorded.
+            <span class="basis">[security design §5.3.3; D-031 item 3; D-115 items 2 and 3; D-125 item 1]</span></li>
+          <li>Moderators never see your gender, your Show me or where you are. In the moderation console, your email appears
+            only in a case's details, which only the named child-safety reviewers can open, and each opening is recorded
+            first. <span class="basis">[D-064 item 1; D-126 item 3; security design §5.3.3]</span></li>
+        </ul>
+
+        <h3 id="providers-and-law">Service providers and the law</h3>
+        <ul>
+          <li>Our service providers handle information as <a href="#providers">What our service providers handle</a> says.
+            <span class="basis">[technical architecture §1.1]</span></li>
+          <li>Apparent child sexual exploitation is reported to NCMEC's CyberTipline, as federal law requires.
+            <span class="basis">[G7; 18 U.S.C. § 2258A]</span></li>
+          <li>The app sells nothing about anyone. <span class="basis">[found-without-a-box record, section 2; security
+            design §5.3.7]</span></li>
+        </ul>
+        <p class="counsel-note" role="note">[Counsel: when and how we answer law-enforcement requests; a preservation request
+          keeps a copy for 90 days, and a renewed request 90 more (data architecture §3.11; D-161 item 5), and a request can
+          now find a participant's Discover square for up to 7 days (D-151 flags), though no hold keeps a square unless
+          counsel finds that a request legally reaches it (D-161 item 6). How this policy says that nothing is sold, in the
+          terms state laws use for "sale" and "sharing".]</p>
+      </section>
+
+      <section id="how-long" aria-labelledby="how-long-heading">
+        <h2 id="how-long-heading">How long we keep it</h2>
+        <ul>
+          <li>Your profile, account, settings and username: while your account exists. <span class="basis">[data
+            architecture §3.11]</span></li>
+          <li>Boxes and their photos: until you or a moderator removes them. <span class="basis">[data architecture
+            §3.11]</span></li>
+          <li>Replies: until they're deleted. A deleted reply, and the earlier versions of an edited one, are kept out of
+            sight for 30 days, for reports. <span class="basis">[data architecture §3.11]</span></li>
+          <li>Messages: while the chat is open. After you both remove a chat, 30 days; after a chat is ended or a block, 90
+            days, out of sight, so either of you can still report it. <span class="basis">[data architecture §3.11; D-030
+            item 6]</span></li>
+          <li>Connection requests: 90 days after they're resolved. <span class="basis">[data architecture §3.11]</span></li>
+          <li>Connects: 30 days at most. <span class="basis">[D-045 item 2]</span></li>
+          <li>The Discover square: 7 days at most, as <a href="#discover-square">The Discover square</a> says.
+            <span class="basis">[D-151]</span></li>
+          <li>A username you give up: held for 30 days. A username a moderator removed is kept from everyone.
+            <span class="basis">[PQ-07; D-123]</span></li>
+          <li>Safety notices: listed for 12 months. <span class="basis">[D-131 item 4]</span></li>
+          <li>Reports, evidence, decisions, strikes and appeals: as safety records, for a period counsel sets. Account
+            Status shows 12 months of decisions. <span class="basis">[D-065; D-068 item 4; data architecture
+            §3.11]</span></li>
+          <li>Flags shown to moderators: 90 days. <span class="basis">[D-064 item 4]</span></li>
+          <li>A removal request's email and signature: 90 days after it closes. <span class="basis">[D-128 item
+            7]</span></li>
+          <li>Material reported to NCMEC: at least one year after the report. <span class="basis">[data architecture §3.11;
+            D-127]</span></li>
+          <li>Crash reports: the shortest practical setting. <span class="basis">[data architecture §3.11]</span></li>
+          <li>Backups: point-in-time recovery for 7 days, and daily backups for 14 days. Deleted accounts are deleted
+            again after any restore. <span class="basis">[data architecture §3.11; D-166 item 4]</span></li>
+        </ul>
+        <p class="counsel-note" role="note">[Counsel: every period here is a proposal until counsel confirms the schedule
+          (data architecture §3.11).]</p>
+      </section>
+
+      <section id="deleting" aria-labelledby="deleting-heading">
+        <h2 id="deleting-heading">Deleting your account</h2>
+        <ul>
+          <li>You can delete your account in the app, from Settings, and from every screen shown while your account is
+            paused, after confirming with Apple or Google. <span class="basis">[PQ-37; D-063 items 1 and 6]</span></li>
+          <li>Your account closes at once. Deletion starts right away and is completed over time.
+            <span class="basis">[PQ-37; the app's deletion screen]</span></li>
+          <li>What's deleted: your profile (username, bio, interests and photos), your boxes and replies, your settings,
+            including your discovery choices, your Discover square, your pending Connects, and your sign-in
+            for this app. The app also gives up its access to your Apple or Google sign-in. <span class="basis">[PQ-37;
+            data architecture §3.11; D-046 item 4; D-151 item 5]</span></li>
+          <li>What's kept, and why:
+            <ul>
+              <li>reports and moderation records involving your account, to keep the community safe and meet legal duties;
+                <span class="basis">[D-068 item 4; the app's deletion screen]</span></li>
+              <li>a minimal record that the account was deleted, so it stays deleted if a backup is ever restored;
+                <span class="basis">[data architecture §3.3; the app's deletion screen]</span></li>
+              <li>messages you sent stay with the people you sent them to, from "Deleted user";
+                <span class="basis">[PQ-37; D-033 item 1]</span></li>
+              <li>anything under an open report, a child-safety hold or a legal hold, such as a law-enforcement preservation
+                request, as evidence, kept apart from everything people see; <span class="basis">[D-127; D-161 items 1 to
+                5]</span></li>
+              <li>if your account was limited, suspended or closed, a keyed hash of your sign-in, so it can't open a new
+                account before the action would have ended; <span class="basis">[D-063 item 6]</span></li>
+              <li>for 30 days, a short list used only to warn people if the account is found to have been used for fraud:
+                for each person who received your replies or messages, their account ID and the time of the last message
+                between you; your username at deletion; and a keyed hash of your sign-in. No content.
+                <span class="basis">[D-163 item 2]</span></li>
+            </ul>
+          </li>
+          <li>Your username is held for 30 days before anyone else can use it. <span class="basis">[PQ-07; the app's deletion
+            screen]</span></li>
+          <li>Deleting takes your information out of our systems, but it can't recall screenshots or copies other people
+            already made. <span class="basis">[data architecture §3.6]</span></li>
+        </ul>
+        <p class="counsel-note" role="note">[Counsel: keeping the fraud-notice list after a deletion, the deletion screen's
+          words, and whether the laws reach an account already deleted (D-163 flags); what a preservation hold reaches and
+          for how long (D-161 flags).]</p>
+      </section>
+
+      <section id="choices" aria-labelledby="choices-heading">
+        <h2 id="choices-heading">Your choices and rights</h2>
+        <ul>
+          <li>People Discovery: leave at any time in Settings, under Discovery. Your card leaves every deck, and your square
+            is erased. <span class="basis">[D-039 item 4; D-153 item 1]</span></li>
+          <li>Show me: change it at any time. Your gender: change it again 30 days after a change.
+            <span class="basis">[D-006 item 6; D-005 item 4]</span></li>
+          <li>Read receipts: off unless you turn them on. <span class="basis">[D-029]</span></li>
+          <li>Location: allow it, choose approximate location, or turn it off, in your phone's Settings.
+            <span class="basis">[D-002]</span></li>
+          <li>Block anyone, and report anything. <span class="basis">[D-031; D-046]</span></li>
+          <li>A copy of your data: ask for it in the app, in Settings, under Privacy: "Get a copy of your data". Being
+            signed in is the check: no email and no documents. The file is prepared automatically, nobody on our staff
+            opens it, and you can download it in the app for 7 days. It includes your Discover square. Until the app offers
+            this, ask support, for your own account. <span class="basis">[D-162 items 3 and 4; PQ-40; D-153 item
+            7]</span></li>
+        </ul>
+        <p class="counsel-note" role="note">[Counsel: the rights each state privacy law gives, how to use them, how a request
+          is confirmed, and how to appeal a refusal; what the data file holds, how soon it is ready, and which laws apply
+          to it (D-162 flags).]</p>
+      </section>
+
+      <section id="adults-only" aria-labelledby="adults-only-heading">
+        <h2 id="adults-only-heading">Adults only</h2>
+        <ul>
+          <li>The app is for people 18 or older. Your date of birth is checked on your phone, and if you're under 18, no
+            account is made. <span class="basis">[PQ-03; TD-27]</span></li>
+          <li>A moderator can pause an account reported as possibly under 18 while its age is checked.
+            <span class="basis">[D-064 item 1; PQ-03]</span></li>
+          <li>Anyone, a parent included, can tell us about an account that may belong to someone under 18, with or without
+            an account, as <a href="adults-only.html">Adults only</a> says. <span class="basis">[D-157 items 5 and
+            6]</span></li>
+        </ul>
+        <p class="counsel-note" role="note">[Counsel: age assurance under each state's law (L-1), and what this policy says
+          about a child under 13 whose information reaches us (COPPA; Deliverable 9 §9.3).]</p>
+      </section>
+
+      <section id="security" aria-labelledby="security-heading">
+        <h2 id="security-heading">Security</h2>
+        <ul>
+          <li>Information is encrypted in transit and at rest by Google. <span class="basis">[security design
+            §5.3.3]</span></li>
+          <li>Messages aren't end-to-end encrypted, so that reports can be looked into. <span class="basis">[security design
+            §5.3.3]</span></li>
+          <li>Staff access is limited to named people, and every view and action is recorded. <span class="basis">[security
+            design §5.3.3 and §5.6]</span></li>
+          <li>Photos reach people only through short-lived links, issued after the server checks that the photo may be shown
+            to them. <span class="basis">[data architecture §3.6]</span></li>
+        </ul>
+        <p class="counsel-note" role="note">[Counsel: what we do, and whom we tell, if information is breached (state laws;
+          the incident runbook, checklist A15).]</p>
+      </section>
+
+      <section id="changes" aria-labelledby="changes-heading">
+        <h2 id="changes-heading">Changes to this policy</h2>
+        <ul>
+          <li>The Terms, the Community Guidelines and this policy each carry a version, and the version you accepted is
+            recorded with your account. <span class="basis">[security design §5.4; data architecture §3.4]</span></li>
+        </ul>
+        <p class="counsel-note" role="note">[Counsel: how changes are announced, and when accepting again is needed (D-081
+          item 6).]</p>
+      </section>
+
+      <section id="contact" aria-labelledby="contact-heading">
+        <h2 id="contact-heading">Contact</h2>
+        <p>Write to us through <a href="https://www.mobapptech.com/#contact">our contact page</a>. <span class="basis">[O-5]</span></p>
+        <p class="counsel-note" role="note">[Counsel: the privacy contact, and any postal address the law requires.]</p>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <ul>
+        <li><a href="https://www.mobapptech.com/#contact">Request a Removal</a></li>
+        <li><a href="content-removal.html">Content Removal</a></li>
+        <li><a href="dating-safety.html">Dating Safety</a></li>
+        <li><a href="romance-scams.html">Avoiding Romance Scams</a></li>
+        <li><a href="terms.html">Terms of Service</a></li>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="community-guidelines.html">Community Guidelines</a></li>
+        <li><a href="adults-only.html">Adults only</a></li>
+        <li><a href="index.html">Support</a></li>
+      </ul>
+      <p>These pages use no analytics, no cookies and no third-party scripts.</p>
+    </footer>
+  </body>
+</html>
