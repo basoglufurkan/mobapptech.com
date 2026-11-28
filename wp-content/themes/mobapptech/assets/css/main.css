@@ -1558,7 +1558,7 @@ body:not(.editor-styles-wrapper) .mt-header {
 .mt-app--haunt { --app-tint: #ff8fd0; }
 .mt-app--icar { --app-tint: #60e473; }
 .mt-app--lumora { --app-tint: #a78bfa; }
-.mt-app--dating { --app-tint: #ff7a6b; }
+.mt-app--boxdating { --app-tint: #ff5470; }
 
 /*
  * Showcase (wide screens, enabled by JS): the copy of each app scrolls on the
@@ -2172,149 +2172,417 @@ body:not(.editor-styles-wrapper) .mt-header {
 	animation: mt-twinkle 2.4s ease-in-out infinite;
 }
 
-/* Unannounced dating app: coral teaser card, blurred screen behind a "coming soon" veil. */
-.mt-app--dating {
+/*
+ * BoxDating: coming-soon card in the app's own palette (coral #ff5470, sunset peach #ff956b, warm ivory #f8f6f2).
+ * The phone draws Discover's deck; illustrations stand in for people, so no real face is published.
+ */
+.mt-app--boxdating {
 	background:
-		radial-gradient(120% 120% at 0% 0%, rgba(255, 122, 107, 0.24), transparent 50%),
-		radial-gradient(90% 90% at 100% 100%, rgba(255, 184, 107, 0.16), transparent 50%),
-		#120c0c;
+		radial-gradient(120% 120% at 0% 0%, rgba(255, 84, 112, 0.24), transparent 50%),
+		radial-gradient(90% 90% at 100% 100%, rgba(255, 149, 107, 0.16), transparent 50%),
+		#130b0d;
 }
 
-.mt-app--dating .mt-app__tag {
-	color: #ff9d90;
+.mt-app--boxdating .mt-app__tag {
+	color: #ff8a9c;
 }
 
-.mt-app--dating .mt-app__halo {
-	background: conic-gradient(#ff7a6b, #ffb86b, #ff5ca8, #ff7a6b);
+.mt-app--boxdating .mt-app__halo {
+	background: conic-gradient(#ff5470, #ff956b, #e8455f, #6b2034, #ff5470);
 	opacity: 0.34;
 }
 
-.mt-app--dating .mt-chips li:hover {
-	border-color: rgba(255, 122, 107, 0.55);
-	background: rgba(255, 122, 107, 0.12);
+.mt-app--boxdating .mt-chips li:hover {
+	border-color: rgba(255, 84, 112, 0.55);
+	background: rgba(255, 84, 112, 0.12);
 }
 
-.mt-app--dating .mt-new--soon {
-	border-color: rgba(255, 122, 107, 0.4);
-	background: rgba(255, 122, 107, 0.12);
-	color: #ffc0b8;
+.mt-app--boxdating .mt-new--soon {
+	border-color: rgba(255, 84, 112, 0.4);
+	background: rgba(255, 84, 112, 0.12);
+	color: #ffc0c9;
 }
 
-.mt-app--dating .mt-new--soon::before {
-	background: #ff7a6b;
+.mt-app--boxdating .mt-new--soon::before {
+	background: #ff5470;
 	animation-name: mt-ping-pink;
 }
 
-.mt-icon--dating {
+.mt-icon--boxdating {
 	display: grid;
 	place-items: center;
-	background: linear-gradient(135deg, #ff5ca8 0%, #ff7a6b 55%, #ffb86b 100%);
-	color: #fff;
+	background: linear-gradient(135deg, #ff5470 0%, #ff956b 100%);
 }
 
-.mt-app__icon.mt-icon--dating {
-	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 20px 40px -12px rgba(255, 122, 107, 0.75);
+.mt-app__icon.mt-icon--boxdating {
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 20px 40px -12px rgba(255, 84, 112, 0.75);
 }
 
-.mt-icon--dating svg {
-	width: 52%;
+.mt-icon--boxdating svg {
+	width: 70%;
+	filter: drop-shadow(0 3px 4px rgba(107, 32, 52, 0.35));
 }
 
-.mt-dating {
-	padding: 0;
+/* Discover on the phone: the app's light theme. */
+.mt-phone__screen.mt-bx {
+	gap: 8px;
+	padding: 46px 10px 10px;
 	background:
-		radial-gradient(120% 55% at 0% 0%, rgba(255, 122, 107, 0.2), transparent 60%),
-		linear-gradient(180deg, #1c1112 0%, #0d090a 100%);
+		radial-gradient(90% 40% at 100% 0%, rgba(255, 149, 107, 0.22), transparent 70%),
+		radial-gradient(80% 40% at 0% 100%, rgba(255, 84, 112, 0.14), transparent 70%),
+		#f8f6f2;
+	font-size: 11px;
+	line-height: 1.35;
+	color: #19191d;
 }
 
-.mt-dating__blur {
-	display: flex;
-	flex-direction: column;
-	gap: 12px;
-	padding: 58px 14px 14px;
-	filter: blur(9px);
-	opacity: 0.75;
-}
-
-.mt-dating__card {
-	display: grid;
-	grid-template-columns: 54px 1fr;
-	grid-template-rows: auto auto;
-	column-gap: 12px;
-	row-gap: 8px;
-	align-items: center;
-	padding: 14px;
-	border-radius: 18px;
-	background: rgba(255, 255, 255, 0.07);
-}
-
-.mt-dating__card i {
-	grid-row: span 2;
-	width: 54px;
-	height: 54px;
-	border-radius: 50%;
-	background: linear-gradient(135deg, #ff9d90, #ff5ca8);
-}
-
-.mt-dating__card:nth-child(2) i { background: linear-gradient(135deg, #ffb86b, #ff7a6b); }
-.mt-dating__card:nth-child(3) i { background: linear-gradient(135deg, #b78cff, #ff8fd0); }
-
-.mt-dating__card b,
-.mt-dating__card small {
-	height: 9px;
-	border-radius: 9px;
-	background: rgba(255, 255, 255, 0.4);
-}
-
-.mt-dating__card small {
-	width: 60%;
-	background: rgba(255, 255, 255, 0.2);
-}
-
-.mt-dating__veil {
-	position: absolute;
-	inset: 0;
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	justify-content: center;
-	gap: 12px;
-	padding: 24px;
-	background: radial-gradient(70% 45% at 50% 50%, rgba(13, 9, 10, 0.75), transparent);
+.mt-bx__title {
+	font-size: 14px;
+	font-weight: 700;
+	letter-spacing: -0.01em;
 	text-align: center;
 }
 
-.mt-dating__lock {
+.mt-bx__seg {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	padding: 3px;
+	border-radius: 999px;
+	background: rgba(25, 25, 29, 0.06);
+	font-size: 10px;
+	font-weight: 600;
+	text-align: center;
+	color: #5e5e66;
+}
+
+.mt-bx__seg span {
+	padding: 5px 0;
+	border-radius: 999px;
+}
+
+.mt-bx__seg .is-on {
+	background: #fff;
+	color: #19191d;
+	box-shadow: 0 2px 6px rgba(25, 25, 29, 0.1);
+}
+
+.mt-bx__deck {
+	position: relative;
+	flex: 1;
+	min-height: 0;
+	margin-bottom: 10px;
+}
+
+.mt-bx__card {
+	position: absolute;
+	inset: 0;
+	overflow: hidden;
+	border-radius: 20px;
+	background: #2b1520;
+	box-shadow: 0 14px 30px -14px rgba(107, 32, 52, 0.6);
+	transform-origin: 50% 100%;
+}
+
+.mt-bx__card::after {
+	content: "";
+	position: absolute;
+	inset: 48% 0 0;
+	background: linear-gradient(transparent, rgba(20, 10, 16, 0.86));
+}
+
+.mt-bx__card--back {
+	background: linear-gradient(160deg, #6b2034, #221b22);
+	opacity: 0.7;
+	transform: translateY(16px) scale(0.88);
+}
+
+.mt-bx__card--next {
+	transform: translateY(8px) scale(0.94);
+	animation: mt-bx-next 8s ease-in-out infinite;
+}
+
+.mt-bx__card--top {
+	animation: mt-bx-swipe 8s ease-in-out infinite;
+}
+
+.mt-bx__photo {
+	position: absolute;
+	inset: 0;
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+
+.mt-bx__bars {
+	position: absolute;
+	top: 7px;
+	right: 9px;
+	left: 9px;
+	z-index: 1;
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 3px;
+}
+
+.mt-bx__bars i {
+	height: 2.5px;
+	border-radius: 2px;
+	background: rgba(255, 255, 255, 0.4);
+}
+
+.mt-bx__bars i:first-child {
+	background: #fff;
+}
+
+.mt-bx__info {
+	position: absolute;
+	right: 12px;
+	bottom: 12px;
+	left: 12px;
+	z-index: 1;
+	display: flex;
+	flex-direction: column;
+	gap: 5px;
+	color: #fff;
+}
+
+.mt-bx__info b {
+	font-size: 17px;
+	line-height: 1.1;
+	letter-spacing: -0.02em;
+}
+
+.mt-bx__info p {
+	font-size: 10px;
+	line-height: 1.4;
+	color: rgba(255, 255, 255, 0.9);
+}
+
+.mt-bx__tags {
+	display: flex;
+	gap: 5px;
+}
+
+.mt-bx__tags i {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	padding: 3px 8px;
+	border-radius: 999px;
+	background: rgba(255, 255, 255, 0.22);
+	font-size: 9px;
+	font-style: normal;
+	font-weight: 600;
+}
+
+.mt-bx__tags svg {
+	width: 11px;
+	height: 11px;
+}
+
+.mt-bx__actions {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 22px;
+}
+
+.mt-bx__pass,
+.mt-bx__connect {
 	display: grid;
 	place-items: center;
-	width: 64px;
-	height: 64px;
 	border-radius: 50%;
-	background: linear-gradient(135deg, #ff5ca8, #ff7a6b 55%, #ffb86b);
+}
+
+.mt-bx__pass {
+	width: 42px;
+	height: 42px;
+	background: #fff;
+	color: #19191d;
+	box-shadow: 0 8px 18px -8px rgba(25, 25, 29, 0.35);
+}
+
+.mt-bx__pass svg {
+	width: 16px;
+}
+
+.mt-bx__connect {
+	width: 46px;
+	height: 46px;
+	background: linear-gradient(135deg, #ff5470, #ee5a5a);
 	color: #fff;
-	box-shadow: 0 16px 40px -10px rgba(255, 122, 107, 0.8);
+	box-shadow: 0 10px 22px -8px rgba(255, 84, 112, 0.8);
+	animation: mt-bx-press 8s ease-in-out infinite;
+}
+
+.mt-bx__connect svg {
+	width: 20px;
+}
+
+.mt-bx__tabs {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	padding: 4px;
+	border-radius: 22px;
+	background: rgba(255, 255, 255, 0.88);
+	box-shadow: inset 0 0 0 1px rgba(25, 25, 29, 0.05), 0 6px 16px -10px rgba(25, 25, 29, 0.3);
+}
+
+.mt-bx__tabs span {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 2px;
+	padding: 5px 0;
+	border-radius: 18px;
+	font-size: 8px;
+	font-weight: 600;
+}
+
+.mt-bx__tabs svg {
+	width: 14px;
+	height: 14px;
+}
+
+.mt-bx__tabs .is-on {
+	background: #f0ede8;
+	color: #c22545;
+}
+
+/* A corner of the Map: closed boxes only, never photos or names. */
+.mt-box-map {
+	position: absolute;
+	top: 9%;
+	left: calc(50% - 290px);
+	z-index: 2;
+	width: clamp(120px, 13vw, 156px);
+	aspect-ratio: 1;
+	overflow: hidden;
+	border: 1px solid var(--mt-line-2);
+	border-radius: 24px;
+	background:
+		radial-gradient(circle at 100% 100%, #bcd8ef 0 30%, transparent 30.5%),
+		radial-gradient(ellipse 26% 20% at 18% 82%, #cfe3c3 0 96%, transparent 100%),
+		linear-gradient(90deg, transparent 54%, #fff 54% 59%, transparent 59%),
+		linear-gradient(0deg, transparent 50%, #fff 50% 55%, transparent 55%),
+		repeating-linear-gradient(90deg, transparent 0 21px, rgba(255, 255, 255, 0.75) 21px 23px),
+		repeating-linear-gradient(0deg, transparent 0 21px, rgba(255, 255, 255, 0.75) 21px 23px),
+		#efe9df;
+	box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.85);
+	rotate: -8deg;
+	animation: mt-bob 7s ease-in-out infinite;
+}
+
+.mt-box-pin {
+	position: absolute;
+	top: var(--y);
+	left: var(--x);
+	display: grid;
+	place-items: center;
+	width: 28%;
+	aspect-ratio: 1;
+	border: 2.5px solid #d6304f;
+	border-radius: 28%;
+	background: #fff;
+	box-shadow: 0 0 0 1.5px #fff, 0 6px 12px -4px rgba(25, 25, 29, 0.45);
+	translate: -50% -50%;
+	animation: mt-box-pop 4.5s var(--mt-ease) infinite;
+	animation-delay: calc(var(--i, 0) * 0.7s);
+}
+
+.mt-box-pin svg {
+	width: 70%;
+}
+
+.mt-box-pin--sealed {
+	border-color: #fff;
+	background: linear-gradient(135deg, #221b22, #6b2034 55%, #e8455f);
+}
+
+.mt-box-pin b {
+	position: absolute;
+	top: -8px;
+	right: -8px;
+	min-width: 16px;
+	height: 16px;
+	padding: 0 3px;
+	border: 1.5px solid #fff;
+	border-radius: 999px;
+	background: #19191d;
+	font-size: 9px;
+	line-height: 13px;
+	text-align: center;
+	color: #fff;
+}
+
+.mt-box-badge {
+	position: absolute;
+	right: 0;
+	bottom: 14%;
+	z-index: 2;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 10px 14px;
+	border: 1px solid var(--mt-line-2);
+	border-radius: 16px;
+	background: rgba(38, 16, 23, 0.74);
+	-webkit-backdrop-filter: blur(14px);
+	backdrop-filter: blur(14px);
+	box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.85);
+	font-size: 12.5px;
+	line-height: 1.35;
+	text-align: left;
+	animation: mt-bob 6s ease-in-out -3s infinite, mt-box-mutual 8s ease-in-out infinite;
+}
+
+.mt-box-badge__heart {
+	display: grid;
+	place-items: center;
+	width: 32px;
+	height: 32px;
+	flex: none;
+	border-radius: 50%;
+	background: linear-gradient(135deg, #ff5470, #ff956b);
+	color: #fff;
 	animation: mt-heartbeat 2.4s ease-in-out infinite;
 }
 
-.mt-dating__lock svg {
-	width: 30px;
+.mt-box-badge__heart svg {
+	width: 16px;
 }
 
-.mt-dating__veil b {
-	font-size: 17px;
-	line-height: 1.25;
-	color: #fff;
+/* One loop: the top card is connected and swiped away, it's mutual, the deck comes back. */
+@keyframes mt-bx-swipe {
+	0%, 46% { opacity: 1; transform: none; }
+	54% { opacity: 1; transform: translateX(10%) rotate(3deg); }
+	62% { opacity: 1; transform: translateX(140%) rotate(16deg); }
+	63%, 84% { opacity: 0; transform: translateY(8px) scale(0.94); }
+	94%, 100% { opacity: 1; transform: none; }
 }
 
-.mt-dating__veil small {
-	padding: 4px 12px;
-	border: 1px solid rgba(255, 122, 107, 0.4);
-	border-radius: 999px;
-	font-size: 11px;
-	font-weight: 600;
-	letter-spacing: 0.06em;
-	text-transform: uppercase;
-	color: #ffc0b8;
+@keyframes mt-bx-next {
+	0%, 55% { transform: translateY(8px) scale(0.94); }
+	64%, 86% { transform: none; }
+	96%, 100% { transform: translateY(8px) scale(0.94); }
+}
+
+@keyframes mt-bx-press {
+	0%, 48% { scale: 1; }
+	53% { scale: 0.86; }
+	59% { scale: 1.12; }
+	66%, 100% { scale: 1; }
+}
+
+@keyframes mt-box-mutual {
+	0% { opacity: 1; scale: 1; }
+	8%, 58% { opacity: 0; scale: 0.9; }
+	66%, 100% { opacity: 1; scale: 1; }
+}
+
+@keyframes mt-box-pop {
+	0%, 70%, 100% { scale: 1; }
+	80% { scale: 1.14; }
 }
 
 @keyframes mt-heartbeat {
@@ -3467,6 +3735,29 @@ body:not(.editor-styles-wrapper) .mt-header {
 	.mt-lumora-shot {
 		right: -2%;
 		width: 100px;
+	}
+
+	/* Keep the floating pieces off the deck's controls: the map over the status bar, the badge over the sky. */
+	.mt-box-map {
+		top: -2%;
+		left: -4%;
+		width: 84px;
+		border-radius: 16px;
+	}
+
+	.mt-box-pin b {
+		top: -6px;
+		right: -6px;
+		min-width: 13px;
+		height: 13px;
+		font-size: 8px;
+		line-height: 10px;
+	}
+
+	.mt-box-badge {
+		top: 24%;
+		right: -4%;
+		bottom: auto;
 	}
 
 	.mt-footer__top {
