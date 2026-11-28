@@ -1,43 +1,29 @@
-/* The support site (D-118 item 2; launch safety step B, D-128). Static pages: no analytics, cookie, web font or
-   third-party script (D-133 item 4). System fonts, light and dark, readable at any size and on a phone. */
+/* The support site (D-118 item 2; launch safety step B, D-128), in mobapptech.com's look: the site's dark canvas,
+   its mark and its legal pages' type, cards and accents. Static pages: no analytics, cookie, web font or third-party
+   script (D-133 item 4). System fonts; readable at any size and on a phone. */
 
 :root {
-  color-scheme: light dark;
-  --bg: #f7f6f3;
-  --surface: #ffffff;
-  --text: #1d1c1a;
-  --muted: #55524c;
-  --border: #d9d5cc;
-  --accent: #1f5f8b;
-  --accent-text: #ffffff;
-  --focus: #b4500f;
-  --error: #a3261b;
-  --error-bg: #fbeceb;
-  --note-bg: #eef3f7;
-  --draft-bg: #fff4d6;
-  --draft-text: #5c4300;
-  --success-bg: #e9f4ec;
-  --radius: 10px;
-  --space: 16px;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #161514;
-    --surface: #201f1d;
-    --text: #f1efea;
-    --muted: #b9b4aa;
-    --border: #3b3935;
-    --accent: #8cc4ea;
-    --accent-text: #10202c;
-    --focus: #f0a060;
-    --error: #ff9a8f;
-    --error-bg: #3a1f1c;
-    --note-bg: #1d2a33;
-    --draft-bg: #3a3014;
-    --draft-text: #f3dc95;
-    --success-bg: #18301f;
-  }
+  color-scheme: dark;
+  --bg: #05050a;
+  --surface: #0c0c15;
+  --text: #f4f4f7;
+  --body: #c9c9d6;
+  --muted: #9a9aad;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-2: rgba(255, 255, 255, 0.14);
+  --accent: #67e8f9;
+  --violet: #8b5cf6;
+  --accent-text: #05050a;
+  --focus: #67e8f9;
+  --error: #ff9a8f;
+  --error-bg: rgba(255, 92, 92, 0.1);
+  --note-bg: rgba(139, 92, 246, 0.1);
+  --draft-bg: rgba(245, 200, 110, 0.1);
+  --draft-text: #f3d48f;
+  --success-bg: rgba(96, 228, 115, 0.1);
+  --grad: linear-gradient(120deg, #8b5cf6 0%, #22d3ee 50%, #ff5ca8 100%);
+  --radius: 18px;
+  --space: clamp(1rem, 4vw, 2.5rem);
 }
 
 *,
@@ -54,144 +40,280 @@ html {
 
 body {
   margin: 0;
-  background: var(--bg);
+  background:
+    radial-gradient(70rem 40rem at 85% -10%, rgba(139, 92, 246, 0.16), transparent 60%),
+    radial-gradient(50rem 30rem at -10% 10%, rgba(34, 211, 238, 0.08), transparent 60%),
+    var(--bg);
+  background-repeat: no-repeat;
   color: var(--text);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   font-size: 1.0625rem;
-  line-height: 1.55;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--violet);
+  color: #fff;
 }
 
 a {
   color: var(--accent);
-  text-underline-offset: 0.15em;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: #a5f3fc;
 }
 
 :focus-visible {
-  outline: 3px solid var(--focus);
-  outline-offset: 2px;
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 4px;
 }
 
 .skip-link {
   position: absolute;
   left: var(--space);
   top: -100px;
-  background: var(--surface);
-  padding: 8px 12px;
-  border-radius: var(--radius);
   z-index: 10;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--text);
+  color: var(--bg);
 }
 
 .skip-link:focus {
-  top: var(--space);
+  top: 16px;
 }
 
 .site-header,
 .site-footer,
 main {
-  max-width: 44rem;
+  max-width: 50rem;
   margin: 0 auto;
   padding: 0 var(--space);
 }
 
+/* The site's header: the Mobapp Tech mark, then the page group's name. */
 .site-header {
-  padding-top: 20px;
-  padding-bottom: 8px;
+  display: flex;
+  align-items: center;
+  min-height: 72px;
+  border-bottom: 1px solid var(--border);
+  max-width: none;
+  padding-inline: max(var(--space), calc((100% - 77.5rem) / 2));
 }
 
 .site-name {
-  font-weight: 650;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.1875rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
   color: var(--text);
   text-decoration: none;
 }
 
+.site-name::before {
+  content: "";
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 23%;
+  background: url("/wp-content/themes/mobapptech/assets/images/logo-mark.svg") center / contain no-repeat;
+  box-shadow: 0 6px 20px -6px rgba(122, 92, 255, 0.85);
+}
+
+.site-name:hover {
+  color: var(--text);
+}
+
+main {
+  padding-top: clamp(2rem, 6vw, 4rem);
+}
+
 .draft {
+  margin: 0 0 clamp(1.5rem, 4vw, 2.5rem);
+  padding: 12px 16px;
+  border: 1px solid rgba(245, 200, 110, 0.3);
+  border-radius: 14px;
   background: var(--draft-bg);
   color: var(--draft-text);
-  border-radius: var(--radius);
-  padding: 10px 14px;
-  margin: 12px 0 20px;
-  font-size: 0.95rem;
+  font-size: 0.9375rem;
 }
 
 h1 {
-  font-size: 1.85rem;
-  line-height: 1.2;
-  margin: 8px 0 12px;
+  margin: 0 0 1rem;
+  font-size: clamp(2.25rem, 6vw, 3.75rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.045em;
 }
 
 h2 {
-  font-size: 1.3rem;
-  line-height: 1.3;
-  margin: 28px 0 8px;
+  margin: 2.5em 0 0.6em;
+  font-size: clamp(1.375rem, 2.4vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.03em;
 }
 
 h3 {
-  font-size: 1.1rem;
-  margin: 20px 0 6px;
+  margin: 2em 0 0.5em;
+  font-size: 1.1875rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
 }
 
 p,
 ul,
 ol {
-  margin: 0 0 12px;
+  margin: 0 0 1rem;
+}
+
+main :is(p, li, dd) {
+  color: var(--body);
+  line-height: 1.75;
+}
+
+main strong {
+  color: var(--text);
+}
+
+main ul {
+  padding-left: 1.25em;
+}
+
+main li + li {
+  margin-top: 0.4em;
+}
+
+main li::marker {
+  color: var(--violet);
 }
 
 .lead {
-  font-size: 1.125rem;
+  font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
+  color: var(--muted);
 }
 
+main > .lead {
+  padding-bottom: clamp(1.5rem, 4vw, 2.5rem);
+  border-bottom: 1px solid var(--border);
+}
+
+/* "On this page": the site's callout box. */
+nav[aria-labelledby="contents-heading"] {
+  margin: clamp(1.5rem, 4vw, 2.5rem) 0;
+  padding: clamp(1.25rem, 3vw, 1.75rem) clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid rgba(139, 92, 246, 0.35);
+  border-radius: 20px;
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.12), rgba(34, 211, 238, 0.06));
+}
+
+nav[aria-labelledby="contents-heading"] h2 {
+  margin-top: 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+nav[aria-labelledby="contents-heading"] ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+  gap: 0.35rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+nav[aria-labelledby="contents-heading"] li + li {
+  margin-top: 0;
+}
+
+nav[aria-labelledby="contents-heading"] a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+nav[aria-labelledby="contents-heading"] a::after {
+  content: " →";
+  color: var(--muted);
+}
+
+nav[aria-labelledby="contents-heading"] a:hover {
+  color: var(--accent);
+}
+
+/* The site's legal cards. */
 .card {
-  background: var(--surface);
+  margin: 12px 0;
+  padding: 1.25rem 1.4rem;
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 18px var(--space);
-  margin: 16px 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.012));
 }
 
 .card > h2:first-child {
   margin-top: 0;
+  font-size: 1.25rem;
+}
+
+.card > :last-child {
+  margin-bottom: 0;
 }
 
 .note {
+  margin: 1rem 0;
+  padding: 14px 18px;
+  border: 1px solid rgba(139, 92, 246, 0.3);
+  border-radius: 14px;
   background: var(--note-bg);
-  border-radius: var(--radius);
-  padding: 12px 14px;
-  margin: 12px 0;
+  color: var(--text);
 }
 
 /* Where counsel's final words go (D-132 item 7): visible while the page is a draft. */
 .counsel-note {
-  border: 1px dashed var(--draft-text);
+  margin: 1rem 0;
+  padding: 12px 16px;
+  border: 1px dashed rgba(245, 200, 110, 0.45);
+  border-radius: 14px;
   color: var(--draft-text);
-  border-radius: var(--radius);
-  padding: 10px 14px;
-  margin: 12px 0;
-  font-size: 0.95rem;
+  font-size: 0.9375rem;
+}
+
+main p.counsel-note {
+  color: var(--draft-text);
 }
 
 /* The legal pages' drafts (checklist A13): each fact names the decision it comes from, in brackets, for counsel. */
 .basis {
   color: var(--muted);
-  font-size: 0.85rem;
+  font-size: 0.8125rem;
   overflow-wrap: anywhere;
 }
 
 .never {
-  border-left: 4px solid var(--accent);
+  border-left: 3px solid var(--violet);
 }
 
 fieldset {
+  min-width: 0;
+  margin: 0 0 18px;
+  padding: 14px var(--space) 6px;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--surface);
-  padding: 14px var(--space) 6px;
-  margin: 0 0 18px;
-  min-width: 0;
 }
 
 legend {
-  font-weight: 650;
   padding: 0 6px;
+  font-weight: 600;
 }
 
 .field {
@@ -201,15 +323,15 @@ legend {
 .field > label,
 .label {
   display: block;
-  font-weight: 600;
   margin-bottom: 4px;
+  font-weight: 600;
 }
 
 .hint {
   display: block;
-  color: var(--muted);
-  font-size: 0.95rem;
   margin: 0 0 6px;
+  color: var(--muted);
+  font-size: 0.9375rem;
 }
 
 .optional {
@@ -223,13 +345,13 @@ input[type="date"],
 select,
 textarea {
   width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-2);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
   font: inherit;
   color: inherit;
-  background: var(--bg);
-  border: 1px solid var(--muted);
-  border-radius: 8px;
-  padding: 10px 12px;
-  min-height: 44px;
 }
 
 textarea {
@@ -239,17 +361,17 @@ textarea {
 
 .choice {
   display: flex;
-  gap: 10px;
   align-items: flex-start;
+  gap: 10px;
   padding: 6px 0;
 }
 
 .choice input {
+  flex: none;
   width: 1.25rem;
   height: 1.25rem;
   margin-top: 0.2rem;
-  flex: none;
-  accent-color: var(--accent);
+  accent-color: var(--violet);
 }
 
 .with-prefix {
@@ -261,14 +383,14 @@ textarea {
   display: flex;
   align-items: center;
   padding: 0 10px;
-  border: 1px solid var(--muted);
+  border: 1px solid var(--border-2);
   border-right: none;
-  border-radius: 8px 0 0 8px;
+  border-radius: 12px 0 0 12px;
   color: var(--muted);
 }
 
 .with-prefix input {
-  border-radius: 0 8px 8px 0;
+  border-radius: 0 12px 12px 0;
 }
 
 [aria-invalid="true"] {
@@ -278,17 +400,17 @@ textarea {
 
 .field-error {
   display: block;
+  margin: 4px 0 0;
   color: var(--error);
   font-weight: 600;
-  margin: 4px 0 0;
 }
 
 .error-summary {
-  background: var(--error-bg);
-  border: 2px solid var(--error);
-  border-radius: var(--radius);
-  padding: 12px 16px;
   margin: 0 0 20px;
+  padding: 12px 16px;
+  border: 2px solid var(--error);
+  border-radius: 14px;
+  background: var(--error-bg);
 }
 
 .error-summary h2 {
@@ -296,22 +418,40 @@ textarea {
   font-size: 1.15rem;
 }
 
+/* The site's buttons: a white pill, and a quiet outline one. */
 .button {
-  display: inline-block;
-  font: inherit;
-  font-weight: 650;
-  border-radius: 999px;
-  border: 2px solid var(--accent);
-  background: var(--accent);
-  color: var(--accent-text);
-  padding: 10px 22px;
+  display: inline-flex;
+  align-items: center;
   min-height: 44px;
+  padding: 10px 22px;
+  border: 1px solid #fff;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--accent-text);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
   cursor: pointer;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s;
+}
+
+.button:hover {
+  color: var(--accent-text);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px -10px rgba(255, 255, 255, 0.35);
 }
 
 .button-secondary {
-  background: transparent;
-  color: var(--accent);
+  border-color: var(--border-2);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+}
+
+.button-secondary:hover {
+  border-color: rgba(139, 92, 246, 0.55);
+  background: rgba(139, 92, 246, 0.14);
+  color: var(--text);
+  box-shadow: none;
 }
 
 .button[disabled] {
@@ -333,33 +473,38 @@ textarea {
 
 .code-box {
   display: block;
+  margin: 6px 0 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 0.95rem;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 10px 12px;
   overflow-wrap: anywhere;
-  margin: 6px 0 10px;
 }
 
 .status-badge {
   display: inline-block;
-  font-weight: 700;
-  border-radius: 999px;
   padding: 4px 12px;
+  border-radius: 999px;
   background: var(--note-bg);
+  font-weight: 600;
 }
 
 dl.facts {
   display: grid;
   grid-template-columns: max-content 1fr;
-  gap: 6px 16px;
-  margin: 0 0 12px;
+  gap: 10px 20px;
+  margin: 0 0 1rem;
+  padding: 1.1rem 1.3rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.01));
 }
 
 dl.facts dt {
-  color: var(--muted);
+  font-weight: 600;
+  color: var(--text);
 }
 
 dl.facts dd {
@@ -367,21 +512,33 @@ dl.facts dd {
   overflow-wrap: anywhere;
 }
 
+/* The site's footer: a hairline, muted links that light up on hover. */
 .site-footer {
+  margin-top: clamp(3rem, 8vw, 5rem);
+  padding-top: 1.75rem;
+  padding-bottom: 3rem;
   border-top: 1px solid var(--border);
-  margin-top: 40px;
-  padding-top: 16px;
-  padding-bottom: 40px;
   color: var(--muted);
-  font-size: 0.95rem;
+  font-size: 0.9375rem;
 }
 
 .site-footer ul {
-  list-style: none;
-  padding: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 20px;
+  gap: 10px 22px;
+  margin-bottom: 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+.site-footer a {
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.site-footer a:hover {
+  color: var(--text);
 }
 
 [hidden] {
@@ -389,21 +546,19 @@ dl.facts dd {
 }
 
 @media (max-width: 480px) {
-  h1 {
-    font-size: 1.55rem;
-  }
-
   dl.facts {
     grid-template-columns: 1fr;
+    gap: 2px;
   }
 
   dl.facts dd {
-    margin-bottom: 6px;
+    margin-bottom: 10px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   * {
     scroll-behavior: auto !important;
+    transition: none !important;
   }
 }
