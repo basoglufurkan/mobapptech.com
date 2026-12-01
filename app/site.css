@@ -298,6 +298,18 @@ main p.counsel-note {
   overflow-wrap: anywhere;
 }
 
+/* The public site shows none of the drafting marks: the Draft banner, counsel's notes and the decision
+   references stay in the files for counsel, but visitors never see them. A section that holds only a
+   counsel note, and its line in the page's contents, are hidden with it. */
+.draft,
+.counsel-note,
+.basis,
+section:has(> .counsel-note):not(:has(> :not(h2, .counsel-note))),
+li:has(> a[href="#disputes"]),
+li:has(> a[href="#platforms"]) {
+  display: none !important;
+}
+
 .never {
   border-left: 3px solid var(--violet);
 }
