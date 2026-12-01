@@ -147,6 +147,8 @@
             part that others reveal with a tap. <span class="basis">[D-105; D-099 item 3; PQ-13]</span></li>
           <li>Before a photo leaves your phone, the app removes its location and other metadata, and the server removes them
             again. <span class="basis">[security design §5.3.2; data architecture §3.6]</span></li>
+          <li>The server keeps copies of each box's photo at the sizes the app shows, including a blurred one for the Map,
+            and deletes them with the photo. <span class="basis">[D-228 items 1 and 4]</span></li>
           <li>Drafts stay on your phone. <span class="basis">[data architecture §3.6]</span></li>
           <li>Private replies to boxes, connection requests, and chat messages: text only, up to 1,000 characters each.
             <span class="basis">[D-021; D-028 item 1]</span></li>
@@ -164,8 +166,8 @@
             mutual ones. Your passes stay on your phone. <span class="basis">[D-044 items 1 and 2; D-045 item 2]</span></li>
           <li>Blocks, connections, and the requests between two people. <span class="basis">[data architecture §3.3;
             TD-49]</span></li>
-          <li>Which boxes you opened through Quick open stays on your phone: the boxes and the day, for 90 days.
-            <span class="basis">[D-013; TD-55]</span></li>
+          <li>Which boxes you've opened stays on your phone, with the day, for 7 days. Quick open skips them and your map
+            no longer shows them. It's never sent to us. <span class="basis">[D-013; D-202 item 2; D-220]</span></li>
         </ul>
 
         <h3 id="safety-records">Safety records</h3>
@@ -180,6 +182,8 @@
             <span class="basis">[D-131]</span></li>
           <li>A fingerprint of every stored photo, made by the app's own code, used to find copies of a photo removed as an
             intimate image. <span class="basis">[D-129 item 4]</span></li>
+          <li>When the photo check refuses a photo, a record that it was refused and which check refused it. The photo
+            itself isn't kept. For a photo that's shared, we keep only that it passed. <span class="basis">[D-212]</span></li>
           <li>Material that a child-safety reviewer holds, or reports to NCMEC, is kept at least as long as the law
             requires. <span class="basis">[G7; D-127; data architecture §3.11]</span></li>
         </ul>
@@ -254,12 +258,15 @@
             <span class="basis">[security design §5.2]</span></li>
           <li>Remote Config sends the app its settings, using the device's country, language, time zone and system
             version. <span class="basis">[Firebase's App Store data disclosure]</span></li>
-          <li>Photos are checked by an automatic classifier (Google Cloud Vision SafeSearch in the design) and, once its
-            provider is chosen, a service that matches known child sexual abuse images. <span class="basis">[TD-10; PQ-36;
-            security design §5.5]</span></li>
+          <li>Google Cloud Vision SafeSearch, an automated service from Google, checks every photo before it's shared: box
+            photos, Mystery Boxes' hidden photos and profile photos. It estimates whether a photo shows nudity, sexual
+            content or violence. It receives only the photo, with its location and other metadata removed, and nothing that
+            identifies you or your account. Google processes the photo in memory to give its answer, doesn't store it, and
+            doesn't use it to train its models. A service that matches photos against known child sexual abuse images will
+            be added once its provider is chosen. <span class="basis">[TD-10; PQ-36; D-210 to D-213]</span></li>
         </ul>
         <p class="counsel-note" role="note">[Counsel: the list of providers, GitHub's role as the pages' host included, and the
-          statement App Store guideline 5.1.1(i) asks for: that each provider with access to user data gives it the same or equal protection.]</p>
+          statement App Store guideline 5.1.1(i) asks for: that each provider with access to user data gives it the same or equal protection; whether 5.1.2(i)'s "third-party AI" covers a service provider such as the photo check, and whether the agreement before a first photo is the explicit permission it asks for.]</p>
 
         <h3 id="removal-requests">Removal requests</h3>
         <ul>
@@ -298,12 +305,13 @@
             rough square of that position, usually within a kilometer of where you shared it and at most about 2 km away.
             The spot is kept with the box until the box is deleted. <span class="basis">[D-112 items 3 and 5; security
             design §5.4]</span></li>
-          <li>Others see a new box at a random moment 30 to 90 minutes after you share it, with a coarse time such as
-            "Today". <span class="basis">[D-004 items 2 and 3; D-113]</span></li>
+          <li>People around you can see a new box as soon as you share it, with a coarse time such as "Today", never the
+            exact time. <span class="basis">[D-225 item 1; D-004 item 3]</span></li>
           <li>If you often share from home, people could guess your neighborhood. <span class="basis">[D-112 item
             6]</span></li>
-          <li>The Map shows closed boxes: never a photo, a face or a name. Stories don't show a place's name.
-            <span class="basis">[D-142; D-143]</span></li>
+          <li>The Map shows each Photo Box as a small, heavily blurred version of its photo, made by our server, with no
+            name or words; a Mystery Box shows as a sealed box. The clear photo appears only when you open the box.
+            Stories don't show a place's name. <span class="basis">[D-227; D-228; D-143]</span></li>
           <li>If you take part in People Discovery, Discover's deck sets your Discover square (next section).
             <span class="basis">[D-150 item 1]</span></li>
           <li>Locations your phone marks as simulated are refused. <span class="basis">[D-002 item 6]</span></li>
@@ -325,8 +333,8 @@
             place name or a history. <span class="basis">[D-150 item 1; D-151 item 7]</span></dd>
           <dt>Why it's kept</dt>
           <dd>So people around you can find your card, even if you never share a box. Its only use is deciding whether
-            you're inside another participant's circle, with a radius of 2 km or more, and it only ever answers inside or
-            outside. <span class="basis">[D-150 items 2 and 3; D-151 item 6; D-152 item 1]</span></dd>
+            you're inside another participant's circle, with a radius of 5 km, and it only ever answers inside or
+            outside. <span class="basis">[D-150 items 2 and 3; D-151 item 6; D-152 item 1; D-221 item 3]</span></dd>
           <dt>How long</dt>
           <dd>7 days after you last opened Discover, at most. Then nobody finds you by it, and it's deleted within a day.
             <span class="basis">[D-151 item 4]</span></dd>
@@ -367,9 +375,10 @@
             popularity or payment. <span class="basis">[D-152 item 5; D-042 item 4]</span></li>
           <li>To keep people safe:
             <ul>
-              <li>automatic checks decide every share at once: the text checks, the photo classifier, known-image matching
-                once its provider is chosen, the rules on contact details, and limits. A refusal names its guideline, keeps
-                your words and adds no strike; <span class="basis">[D-114 items 1 to 3]</span></li>
+              <li>automatic checks decide every share at once: the text checks, the photo check (Google Cloud Vision
+                SafeSearch), known-image matching once its provider is chosen, the rules on contact details, and limits. A
+                refusal names its guideline, keeps your words and your draft, and adds no strike; <span class="basis">[D-114
+                items 1 to 3; D-213]</span></li>
               <li>people decide reports, removals and every penalty, and an appeal goes to someone else;
                 <span class="basis">[D-064 item 3; D-066; D-115]</span></li>
               <li>removal requests, the 48 hours for intimate images, and their copies; <span class="basis">[D-128;
