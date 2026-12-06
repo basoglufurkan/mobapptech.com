@@ -59,7 +59,8 @@
           <li>Your exact location stays on your phone. The app sends a rough position, about a kilometer, with the requests
             that need your area. <span class="basis">[D-002 item 5; D-146 item 2]</span></li>
           <li>If you take part in People Discovery, the server keeps one rough square of about 2 km, where you last opened
-            Discover, for 7 days at most. Nobody sees it. <span class="basis">[D-150; D-151]</span></li>
+            Discover, and its country, for 7 days at most. Nobody sees either. <span class="basis">[D-150; D-151; D-250
+            items 3 and 4]</span></li>
           <li>Your gender and Show me are private: they decide only what each person is shown.
             <span class="basis">[D-005; D-006]</span></li>
           <li>No usage analytics today: the app collects none. Where it's ever turned on, it's off unless you choose it,
@@ -329,12 +330,16 @@
         <dl class="facts">
           <dt>What it is</dt>
           <dd>The ~2 km cell where you last opened Discover: one cell of a grid, about 2.2 by 1.7 km, that holds the rough,
-            shifted position your phone sent when you last opened Discover. Never your exact location, a finer position, a
-            place name or a history. <span class="basis">[D-150 item 1; D-151 item 7]</span></dd>
+            shifted position your phone sent when you last opened Discover, and the country that cell is in, which our
+            server works out from the cell. Your phone sends nothing more for it. Never your exact location, a finer
+            position, a city, a state, a place name or a history. <span class="basis">[D-150 item 1; D-151 item 7; D-250
+            items 1 and 3]</span></dd>
           <dt>Why it's kept</dt>
-          <dd>So people around you can find your card, even if you never share a box. Its only use is deciding whether
-            you're inside another participant's circle, with a radius of 5 km, and it only ever answers inside or
-            outside. <span class="basis">[D-150 items 2 and 3; D-151 item 6; D-152 item 1; D-221 item 3]</span></dd>
+          <dd>So people around you and, unless you choose "Only people around me", people across your country can find
+            your card, even if you never share a box. It answers two questions only: whether you're inside another
+            participant's circle, with a radius of 5 km, and whether you're in the same country. It's never turned into a
+            distance. <span class="basis">[D-150 items 2 and 3; D-151 item 6; D-152 item 1; D-221 item 3; D-250; D-251;
+            D-256 item 2]</span></dd>
           <dt>How long</dt>
           <dd>7 days after you last opened Discover, at most. Then nobody finds you by it, and it's deleted within a day.
             <span class="basis">[D-151 item 4]</span></dd>
@@ -344,26 +349,59 @@
             suspended, closed or paused, or has no profile photo left. If your phone is offline when you sign out, the
             square lapses after the 7 days instead. <span class="basis">[D-151 item 5]</span></dd>
           <dt>Who sees it</dt>
-          <dd>Nobody, you included. It's never shown, returned in an answer, logged, or put in analytics, crash reports or
-            the moderation console, and it's never turned into a distance. <span class="basis">[D-150 item 3]</span></dd>
+          <dd>Nobody, you included, and that includes its country. They're never shown, returned in an answer, logged, or
+            put in analytics, crash reports or the moderation console, and the square is never turned into a distance. The
+            app says "your country" and never names it. <span class="basis">[D-150 item 3; D-250 item 4]</span></dd>
           <dt>Sold or shared</dt>
           <dd>It's never sold or shared. <span class="basis">[D-150 item 3; D-153 item 7]</span></dd>
         </dl>
         <ul>
-          <li>Others find a new square at a random moment 30 to 90 minutes after it's set, and it moves to another cell at
-            most once every 30 minutes, so it's never a live location. <span class="basis">[D-151 items 2 and 3]</span></li>
+          <li>In your account's first day, people can find your card soon after you first open Discover. When you move, they
+            find you in the new place about an hour later: others find a moved square, and any square set after your first
+            day, at a random moment 30 to 90 minutes after it's set, and until then where you were. It moves to another cell
+            at most once every 30 minutes, so it's never a live location. <span class="basis">[D-151 items 2 and 3; D-272
+            items 1 to 3]</span></li>
           <li>Explorers, people with People Discovery off, and anyone who can't take part have no square.
             <span class="basis">[D-150 item 3]</span></li>
           <li>It's kept out of scheduled backups. A copy can outlast its deletion only in point-in-time recovery, for 7 days
             at most. <span class="basis">[D-151 item 7; data architecture §3.11]</span></li>
-          <li>A request for a copy of your data includes your square. <span class="basis">[D-153 item 7]</span></li>
+          <li>A request for a copy of your data includes your square, its country and who can find your card.
+            <span class="basis">[D-153 item 7; D-250 item 4; D-252 item 1]</span></li>
           <li>What remains possible: someone with several accounts and a faked location could, over hours, learn which ~2 km
             square you last opened Discover in, an hour or more late. Never a street, never where you are now, and never
-            after you stop. <span class="basis">[D-151; D-153 item 4; security design §5.3.7]</span></li>
+            after you stop. In your first day, a new card appearing tells people within about 5 km that someone new opened
+            the app there in the last few minutes; never a place finer than the ~2 km square. <span class="basis">[D-151;
+            D-153 item 4; D-272 item 4; security design §5.3.7]</span></li>
+          <li>Also: someone you know, anywhere in your country, who takes part and whose Show me includes you, can find your
+            card in their deck and learn that you take part, unless you choose "Only people around me" or block them. It
+            never tells them where you are. <span class="basis">[D-255 item 5]</span></li>
         </ul>
+        <h3 id="who-can-find-my-card">Who can find my card</h3>
+        <ul>
+          <li>In Settings → Discovery, "Who can find my card" is either "People across my country" or "Only people around
+            me". Taking part through Take Part chooses "People across my country", which Take Part says.
+            <span class="basis">[D-252 items 1 and 2]</span></li>
+          <li>It works both ways: with "Only people around me", your deck also holds only the people around you. A change
+            applies at once. <span class="basis">[D-252 item 1]</span></li>
+          <li>If you took part before Discover reached across your country, you're asked once; until you answer, you're
+            found only around you. <span class="basis">[D-252 item 3]</span></li>
+          <li>It's yours only: never shown to anyone, never in analytics, logs or the moderation console, deleted with your
+            account, and included in a copy of your data. <span class="basis">[D-252 item 1]</span></li>
+          <li>People around you always come first in a deck, and no card says where anyone is, how far away, or in which
+            city, state or country. <span class="basis">[D-251 item 5; D-253 item 1]</span></li>
+          <li>To limit how many people one account can see, the server counts how many new cards and full profiles each
+            account receives in a rolling 24 hours, never which ones. <span class="basis">[D-255 item 1]</span></li>
+        </ul>
+        <p class="counsel-note" role="note">[Counsel: the first-day square (D-272 item 3, 2026-12-02): a new account's first
+          square is found at once in its first 24 hours, when nothing earlier is found; whether this line and its residual
+          need more. Provisional until counsel answers (PQ-04).]</p>
         <p class="counsel-note" role="note">[Counsel: whether the square is precise geolocation or consumer health data;
           consent through Take Part; California's notice at collection, with the 7 days; law-enforcement requests, which
-          can find a square for up to 7 days (D-150 to D-153, section 2 of the record).]</p>
+          can find a square for up to 7 days (D-150 to D-153, section 2 of the record). From country-wide Discover: the
+          country with the square, for the same 7 days, in California's notice at collection; whether the one-time
+          question meets the standard for a material retroactive change, and whether Take Part with these words is valid
+          consent to country-wide reach; law-enforcement requests can also learn a participant's country (D-250, D-252
+          and D-256 flags; section 2 of the country-wide record).]</p>
       </section>
 
       <section id="how-we-use-it" aria-labelledby="how-we-use-it-heading">
@@ -412,9 +450,9 @@
           <li>People you reply to, send a request to or chat with see what you send them. "Read" shows only while you both
             have read receipts on. <span class="basis">[D-028; D-029]</span></li>
           <li>Never shown to anyone: your email, the name your sign-in provider gives, your date of birth, your gender, your
-            Show me, "Only show my card to people I'd see", your Discover square, any position or distance, and whom you
-            connected with or passed. <span class="basis">[PQ-07; TD-27; D-005 item 3; D-006 item 7; D-041 item 4; D-043
-            item 4; D-044; D-150 item 3]</span></li>
+            Show me, "Only show my card to people I'd see", who can find your card, your Discover square and its country,
+            any position or distance, and whom you connected with or passed. <span class="basis">[PQ-07; TD-27; D-005 item
+            3; D-006 item 7; D-041 item 4; D-043 item 4; D-044; D-150 item 3; D-250 item 4; D-252 item 1]</span></li>
           <li>Nobody is told who reported them, and a Mystery Box's author never learns who revealed it.
             <span class="basis">[TD-49; D-031 item 2; data architecture §3.6]</span></li>
           <li>If an account that wrote to you is closed for fraud, you're told its username and the time of the last
@@ -443,7 +481,7 @@
         </ul>
         <p class="counsel-note" role="note">[Counsel: when and how we answer law-enforcement requests; a preservation request
           keeps a copy for 90 days, and a renewed request 90 more (data architecture §3.11; D-161 item 5), and a request can
-          now find a participant's Discover square for up to 7 days (D-151 flags), though no hold keeps a square unless
+          now find a participant's Discover square and its country for up to 7 days (D-151 and D-250 flags), though no hold keeps a square unless
           counsel finds that a request legally reaches it (D-161 item 6). How this policy says that nothing is sold, in the
           terms state laws use for "sale" and "sharing".]</p>
       </section>
@@ -462,8 +500,10 @@
             item 6]</span></li>
           <li>Connection requests: 90 days after they're resolved. <span class="basis">[data architecture §3.11]</span></li>
           <li>Connects: 30 days at most. <span class="basis">[D-045 item 2]</span></li>
-          <li>The Discover square: 7 days at most, as <a href="#discover-square">The Discover square</a> says.
-            <span class="basis">[D-151]</span></li>
+          <li>The Discover square and its country: 7 days at most, as <a href="#discover-square">The Discover square</a>
+            says. <span class="basis">[D-151; D-250 item 3]</span></li>
+          <li>How many new cards and full profiles Discover showed you: counts and their times only, for a rolling 24
+            hours. <span class="basis">[D-255 item 1]</span></li>
           <li>A username you give up: held for 30 days. A username a moderator removed is kept from everyone.
             <span class="basis">[PQ-07; D-123]</span></li>
           <li>Safety notices: listed for 12 months. <span class="basis">[D-131 item 4]</span></li>
@@ -528,6 +568,8 @@
         <ul>
           <li>People Discovery: leave at any time in Settings, under Discovery. Your card leaves every deck, and your square
             is erased. <span class="basis">[D-039 item 4; D-153 item 1]</span></li>
+          <li>Who can find my card: "People across my country" or "Only people around me", in Settings → Discovery, at any
+            time. <span class="basis">[D-252 item 1]</span></li>
           <li>Show me: change it at any time. Your gender: change it again 30 days after a change.
             <span class="basis">[D-006 item 6; D-005 item 4]</span></li>
           <li>Read receipts: off unless you turn them on. <span class="basis">[D-029]</span></li>
