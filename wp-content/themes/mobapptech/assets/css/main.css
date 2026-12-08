@@ -1372,6 +1372,16 @@ body:not(.editor-styles-wrapper) .mt-header {
 	letter-spacing: -0.045em;
 }
 
+.mt-app__hook {
+	max-width: 30ch;
+	margin: 0;
+	font-size: clamp(1.25rem, 2.2vw, 1.5rem);
+	font-weight: 600;
+	line-height: 1.25;
+	letter-spacing: -0.02em;
+	color: var(--mt-text);
+}
+
 .mt-app__text {
 	max-width: 46ch;
 	font-size: 1.0625rem;
